@@ -39,6 +39,6 @@ The framework will serve as a complementary check on Hera OD from the Detailed C
 ### Related Publications
 
 - **Efficient Posterior Sampling for Small-Body Orbit Determination**. *G. Fereoli, J. McMahon.* AAS/AIAA Astrodynamics Specialist Conference, Whistler, BC, 2026.
-- **Bayesian Orbit Determination via Markov Chain Monte Carlo with High-Order Flow Expansions**. *G. Fereoli, J. McMahon.* *Acta Astronautica*, in preparation.
+- **Markov Chain Monte Carlo for Asteroid and Comet Gravity Science**. *G. Fereoli, J. McMahon.* *Acta Astronautica*, in preparation.
 
 [Code on GitHub](https://github.com/giovannifereoli/MCMC-STT-OD){: .btn .btn--primary } [All Publications](/publications/){: .btn .btn--inverse }

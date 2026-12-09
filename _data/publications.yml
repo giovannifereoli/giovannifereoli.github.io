@@ -25,7 +25,7 @@
   selected: true
 
 - type: journal
-  title: "Bayesian Orbit Determination via Markov Chain Monte Carlo with High-Order Flow Expansions"
+  title: "Markov Chain Monte Carlo for Asteroid and Comet Gravity Science"
   authors: "G. Fereoli, J. McMahon"
   venue: "Acta Astronautica"
   year: 2026
