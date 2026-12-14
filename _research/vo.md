@@ -39,6 +39,6 @@ VO and CloudNav-style measurements will be combined with Doppler and ranging for
 
 ### Related Publications
 
-- **Optical Orbit Determination Using Geometric Image Constraints: Application to Dawn at (4) Vesta**. *G. Fereoli, J. Villa, J. McMahon.* *Journal of Guidance, Control, and Dynamics*, in preparation.
+- **Map-Free Optical Orbit Determination from Epipolar Constraints**. *G. Fereoli, J. McMahon.* *Journal of Guidance, Control, and Dynamics*, in preparation.
 
 [All Publications](/publications/){: .btn .btn--inverse }

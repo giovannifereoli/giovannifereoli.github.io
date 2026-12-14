@@ -34,8 +34,8 @@
   research: /research/mcmc
 
 - type: journal
-  title: "Optical Orbit Determination Using Geometric Image Constraints: Application to Dawn at (4) Vesta"
-  authors: "G. Fereoli, J. Villa, J. McMahon"
+  title: "Map-Free Optical Orbit Determination from Epipolar Constraints"
+  authors: "G. Fereoli, J. McMahon"
   venue: "Journal of Guidance, Control, and Dynamics (Technical Note)"
   year: 2026
   status: in-prep
