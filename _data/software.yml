@@ -9,7 +9,7 @@ projects:
   - name: "MCMC-STT-OD"
     description: "Bayesian orbit determination with affine-invariant ensemble MCMC, sped up by high-order state transition tensors and banks of STMs. Includes the Bennu particle-tracking and radio-probe cases of the paper."
     langs: [Python]
-    image: /assets/img/mcmc.jpg
+    image: /assets/img/mcmc-bimodal.jpg
     media: cover
     links:
       - { label: "Code", url: "https://github.com/giovannifereoli/MCMC-STT-OD", icon: "fab fa-github" }
@@ -18,8 +18,8 @@ projects:
   - name: "Interior-Gravity-Field-CH"
     description: "Cylindrical harmonic (Fourier–Bessel) gravity expansion for small bodies, valid below the Brillouin sphere, with analytical partials for orbit determination and density estimation."
     langs: [Python]
-    image: /assets/img/gravity.jpg
-    media: cover
+    image: /assets/img/ch-eros.jpg
+    media: contain
     links:
       - { label: "Code", url: "https://github.com/giovannifereoli/Interior-Gravity-Field-CH", icon: "fab fa-github" }
       - { label: "Research", url: "/research/ch" }
@@ -77,12 +77,16 @@ projects:
   - name: "Toutatis Rotation Estimation"
     description: "Open-source reproduction of Takahashi, Busch & Scheeres (2013): spin state, moments of inertia, and center-of-mass offset of the tumbling asteroid 4179 Toutatis, by batch least squares on its 1992–2008 radar orientation history with Earth and Sun tidal torques."
     langs: [Python]
+    image: /assets/img/toutatis-spin.jpg
+    media: cover
     links:
       - { label: "Code", url: "https://github.com/giovannifereoli/4179-Toutatis-Rotation-Estimation", icon: "fab fa-github" }
 
   - name: "lcinv: Lightcurve Inversion"
     description: "Tested Python implementation of Kaasalainen & Torppa (2001) convex and nonconvex lightcurve inversion, with the eight-step period and pole search, a Bayesian layer with emcee, and a DAMIT client for real photometry."
     langs: [Python]
+    image: /assets/img/lightcurve-shape.jpg
+    media: cover
     links:
       - { label: "Code", url: "https://github.com/giovannifereoli/Inversion-of-Asteroid-Lightcurves", icon: "fab fa-github" }
 

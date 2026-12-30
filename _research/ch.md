@@ -6,7 +6,7 @@ collection: research
 tags: [gravity, small bodies, cylindrical harmonics, orbit determination]
 excerpt: "A practical cylindrical-harmonic gravity model for small celestial bodies, with a focus on interior estimation, local mass-change recovery, and near-surface accuracy."
 header:
-  teaser: assets/img/gravity.jpg
+  teaser: assets/img/ch-eros.jpg
 ---
 
 $$

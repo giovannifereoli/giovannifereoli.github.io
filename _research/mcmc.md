@@ -6,10 +6,10 @@ collection: research
 tags: [orbit determination, small bodies, MCMC, nonlinear estimation, uncertainty quantification]
 excerpt: "Ensemble MCMC accelerated by high-order flow expansions, sampling full non-Gaussian posteriors for small-body orbit determination."
 header:
-  teaser: assets/img/mcmc.jpg
+  teaser: assets/img/mcmc-bimodal.jpg
 ---
 
-<img src="/assets/img/mcmc.jpg" alt="Posterior corner plot from the MCMC-STT sampler" loading="lazy">
+<img src="/assets/img/mcmc-bimodal.jpg" alt="Bimodal cross-track posterior of a Bennu particle: exact dynamics, STT-2, and a bank of STMs compared with a single STM and the batch solution" loading="lazy">
 
 <p class="pillar-label">Contribution 3: Estimation Framework</p>
 
