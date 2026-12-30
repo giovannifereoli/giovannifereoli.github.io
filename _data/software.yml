@@ -1,0 +1,121 @@
+# Software shown on /software/.
+#
+# projects: cards, shown two per row. Fields: name, description, langs (list), links
+#   (list of label/url/icon), and optionally image (path) with media (cover | contain | dark:
+#   how the image fills the card). Cards without an image look best in pairs.
+# tools / courses: compact lists. Fields: name, url, description.
+
+projects:
+  - name: "MCMC-STT-OD"
+    description: "Bayesian orbit determination with affine-invariant ensemble MCMC, sped up by high-order state transition tensors and banks of STMs. Includes the Bennu particle-tracking and radio-probe cases of the paper."
+    langs: [Python]
+    image: /assets/img/mcmc.jpg
+    media: cover
+    links:
+      - { label: "Code", url: "https://github.com/giovannifereoli/MCMC-STT-OD", icon: "fab fa-github" }
+      - { label: "Research", url: "/research/mcmc" }
+
+  - name: "Interior-Gravity-Field-CH"
+    description: "Cylindrical harmonic (Fourier–Bessel) gravity expansion for small bodies, valid below the Brillouin sphere, with analytical partials for orbit determination and density estimation."
+    langs: [Python]
+    image: /assets/img/gravity.jpg
+    media: cover
+    links:
+      - { label: "Code", url: "https://github.com/giovannifereoli/Interior-Gravity-Field-CH", icon: "fab fa-github" }
+      - { label: "Research", url: "/research/ch" }
+
+  - name: "GUBAS-RS"
+    description: "Rust port of the GUBAS binary-asteroid simulator for full two-body dynamics, with exact autodiff Jacobians, STM and parameter sensitivities, a Python interface, and a Scarabaeus bridge."
+    langs: [Rust, Python]
+    image: /assets/img/didymos.png
+    media: dark
+    links:
+      - { label: "Code", url: "https://github.com/giovannifereoli/GUBAS-RS", icon: "fab fa-github" }
+      - { label: "Details", url: "/software/gubas-rs" }
+
+  - name: "ThermoModelingHera"
+    description: "Binary thermophysical model of Didymos–Dimorphos on the Hera operational SPICE kernels and post-DART shape models. Exports the thermal recoil force and torque of both bodies (Yarkovsky and YORP drivers) as a Scarabaeus force model."
+    langs: [Julia, Python]
+    image: /assets/img/thermo-didymos.jpg
+    media: contain
+    links:
+      - { label: "Code", url: "https://github.com/giovannifereoli/ThermoModelingHera", icon: "fab fa-github" }
+
+  - name: "bezshape"
+    description: "Small-body shape models from point clouds with per-point covariances: Bézier patches on a cube quadtree with hp-refinement, G1 continuity, local refits, formal uncertainty, photometry, and slopes."
+    langs: [Python]
+    image: /assets/img/bezshape.jpg
+    media: contain
+    links:
+      - { label: "Code", url: "https://github.com/giovannifereoli/Point-Cloud-Shape-Reconstruction", icon: "fab fa-github" }
+
+  - name: "asteroid-colmap"
+    description: "Georeferenced landmark catalogs from Dawn Framing Camera images of Vesta (more than 86,000 landmarks from the RC3 approach) and Hera images of Didymos with COLMAP, plus landmark matching and camera pose estimation for navigation."
+    langs: [Python]
+    image: /assets/img/vesta-landmarks.jpg
+    media: contain
+    links:
+      - { label: "Code", url: "https://github.com/giovannifereoli/ASTEROID-COLMAP", icon: "fab fa-github" }
+
+  - name: "geopotential-synthesis-bench"
+    description: "Accuracy and CPU time of nine spherical-harmonic gravity synthesis methods, for the acceleration and the gravity gradient, as Rust kernels checked against a double-double reference up to degree 2000."
+    langs: [Rust, Python]
+    image: /assets/img/sh-synthesis-bench.jpg
+    media: contain
+    links:
+      - { label: "Code", url: "https://github.com/giovannifereoli/geopotential-synthesis-bench", icon: "fab fa-github" }
+
+  - name: "Meta-RL for Proximity Operations"
+    description: "Meta-reinforcement learning (LSTM + PPO) for spacecraft guidance and control in cislunar space. Code from his M.S. thesis, published in the Journal of Spacecraft and Rockets."
+    langs: [Python]
+    image: /assets/img/arpod.jpg
+    media: cover
+    links:
+      - { label: "Code", url: "https://github.com/giovannifereoli/RL-for-Spacecraft-Proximity-Operations-GC", icon: "fab fa-github" }
+      - { label: "Details", url: "/software/metarl-arpod" }
+
+  - name: "Toutatis Rotation Estimation"
+    description: "Open-source reproduction of Takahashi, Busch & Scheeres (2013): spin state, moments of inertia, and center-of-mass offset of the tumbling asteroid 4179 Toutatis, by batch least squares on its 1992–2008 radar orientation history with Earth and Sun tidal torques."
+    langs: [Python]
+    links:
+      - { label: "Code", url: "https://github.com/giovannifereoli/4179-Toutatis-Rotation-Estimation", icon: "fab fa-github" }
+
+  - name: "lcinv: Lightcurve Inversion"
+    description: "Tested Python implementation of Kaasalainen & Torppa (2001) convex and nonconvex lightcurve inversion, with the eight-step period and pole search, a Bayesian layer with emcee, and a DAMIT client for real photometry."
+    langs: [Python]
+    links:
+      - { label: "Code", url: "https://github.com/giovannifereoli/Inversion-of-Asteroid-Lightcurves", icon: "fab fa-github" }
+
+tools:
+  - name: "cosmographia-scb"
+    url: "https://github.com/giovannifereoli/cosmographia-scb"
+    description: "Visualize Scarabaeus trajectories, attitudes, and estimation errors in NAIF Cosmographia."
+  - name: "Online-Residual-Dynamics-Learning"
+    url: "https://github.com/giovannifereoli/Online-Residual-Dynamics-Learning-from-Spacecraft-Measurements"
+    description: "Neural networks trained online on EKF estimates with dynamic model compensation to learn unmodeled spacecraft dynamics."
+  - name: "CR3BP-Python"
+    url: "https://github.com/giovannifereoli/CR3BP-Python"
+    description: "Circular restricted three-body problem tools in Python."
+
+courses:
+  - name: "Statistical Orbit Determination"
+    url: "https://github.com/giovannifereoli/Statistical-Orbit-Determination-2025"
+    description: "ASEN 6080, Prof. Jay W. McMahon, CU Boulder, Spring 2025"
+  - name: "Space Vehicle Guidance and Control"
+    url: "https://github.com/giovannifereoli/Space-Vehicle-Guidance-Control-2024"
+    description: "ASEN 6015, Prof. Jay W. McMahon, CU Boulder, Fall 2024"
+  - name: "Advanced Astrodynamics"
+    url: "https://github.com/giovannifereoli/Advanced-Astrodynamics-2024"
+    description: "ASEN 6060, Prof. Natasha Bosanac, CU Boulder, Spring 2024"
+  - name: "Decision Making under Uncertainty"
+    url: "https://github.com/giovannifereoli/Decision-Making-under-Uncertainty-2024"
+    description: "ASEN 5264, Prof. Zachary Sunberg, CU Boulder, Spring 2024"
+  - name: "Spacecraft Guidance and Navigation"
+    url: "https://github.com/giovannifereoli/Spacecraft-Guidance-and-Navigation-2022"
+    description: "Politecnico di Milano, 2022"
+  - name: "Modeling and Simulation of Aerospace Systems"
+    url: "https://github.com/giovannifereoli/Modeling-and-Simulation-of-Aerospace-Systems-2022"
+    description: "Politecnico di Milano, 2022"
+  - name: "Spacecraft Attitude Determination and Control"
+    url: "https://github.com/giovannifereoli/Spacecraft-Attitude-Determination-and-Control-2021"
+    description: "Politecnico di Milano, 2021"

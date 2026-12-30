@@ -1,0 +1,16 @@
+{%- comment -%}
+  Publications whose `research` field matches a page, newest first.
+  Usage: {% include related-pubs.html path="/research/ch" %}   (defaults to the current page's URL)
+{%- endcomment -%}
+{%- assign rp_path = include.path | default: page.url -%}
+{%- assign rp_items = site.data.publications | where: "research", rp_path | sort: "year" | reverse -%}
+{%- if rp_items.size > 0 -%}
+<section class="related-pubs">
+<h2 class="related-pubs__title">{{ include.title | default: "Related Publications" }}</h2>
+<ul class="pub-list">
+{%- for p in rp_items %}
+{% include pub-card.html pub=p hide_project=true %}
+{%- endfor %}
+</ul>
+</section>
+{%- endif -%}

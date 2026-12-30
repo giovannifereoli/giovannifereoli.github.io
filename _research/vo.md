@@ -20,7 +20,7 @@ Stereophotoclinometry-based navigation works very well, but building its maps is
 ### Approach
 
 - **Feature Pipeline:** KAZE detection and description, mutual nearest-neighbor matching, and MSAC outlier rejection with Sampson scoring.
-- **Epipolar Residuals in the Filter:** Each correspondence gives a scalar observed-minus-computed residual, $y=-\mathbf{z}_k^\top\mathbf{E}_{k|k+1}\mathbf{z}_{k+1}$, with **analytical partials**. No intermediate static pose solver is needed.
+- **Epipolar Residuals in the Filter:** Each correspondence gives a scalar observed-minus-computed residual, $$y=-\mathbf{z}_k^\top\mathbf{E}_{k,k+1}\mathbf{z}_{k+1}$$, with **analytical partials**. No intermediate static pose solver is needed.
 - **Rotational State:** The body's pole (right ascension and declination) is a solve-for parameter. Per-pair sky-plane biases absorb attitude and calibration errors.
 - **OD-Ready Formulation:** The measurement spans two epochs and is mapped to a single epoch through the STM. Sampson-consistent noise weighting and underweighting account for correlations between overlapping image pairs.
 
@@ -35,10 +35,6 @@ Stereophotoclinometry-based navigation works very well, but building its maps is
 
 VO and CloudNav-style measurements will be combined with Doppler and ranging for Hera gravity science and compared with SPC-based solutions from the University of Bologna radio science team.
 
----
-
-### Related Publications
-
-- **Map-Free Optical Orbit Determination from Epipolar Constraints**. *G. Fereoli, J. McMahon.* *Journal of Guidance, Control, and Dynamics*, in preparation.
+{% include related-pubs.html %}
 
 [All Publications](/publications/){: .btn .btn--inverse }

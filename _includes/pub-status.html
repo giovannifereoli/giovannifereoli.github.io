@@ -1,0 +1,13 @@
+{%- comment -%} Type, status, and award badges for one publication. Usage: {% include pub-status.html pub=p %} {%- endcomment -%}
+{%- assign p = include.pub -%}
+<div class="pub-card__meta">
+<span class="badge badge--{{ p.type }}">{{ p.type | capitalize }}</span>
+{%- case p.status -%}
+{%- when "published" %}<span class="badge badge--ok">Published</span>
+{%- when "presented" %}<span class="badge badge--ok">Presented</span>
+{%- when "submitted" %}<span class="badge badge--soon">Submitted</span>
+{%- when "upcoming" %}<span class="badge badge--soon">Upcoming</span>
+{%- when "in-prep" %}<span class="badge badge--muted">In Preparation</span>
+{%- endcase -%}
+{%- if p.award %}<span class="badge badge--award"><i class="fas fa-trophy"></i> {{ p.award }}</span>{% endif -%}
+</div>

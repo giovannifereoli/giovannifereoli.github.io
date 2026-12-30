@@ -30,15 +30,19 @@ Batch least squares and Kalman filters linearize the dynamics and keep only the 
 - **Doppler-Only Arc:** The least-squares solution is consistent, but the posterior is clearly **non-Gaussian** (skewed in position and velocity), which a covariance cannot capture.
 - **Speed:** STM-based evaluations are about **1000× faster** than full propagation. A converged 5×10⁵-step run takes 3.6 h instead of an estimated ~100 days.
 
+### Journal Extension
+
+The journal version, in preparation for *Acta Astronautica*, extends the conference paper with:
+
+- **Optical Multimodality:** A Bennu particle case in which the batch solution can stop in a shallow local minimum. The posterior has two lobes, and the STT and STM-bank likelihoods find the one that contains the truth.
+- **Banks of First-Order STMs:** A surrogate likelihood built only from state transition matrices, which also finds both lobes.
+- **Non-Gaussian and Hierarchical Priors:** Uniform priors on gravity coefficients, and a prior scale sampled together with the other parameters, which recovers the truth when the assumed prior covariance is too small.
+- **Gaussian Mixture Propagation** of the posterior beyond the data arc.
+
 ### Next Steps: Hera Gravity Science
 
 The framework will serve as a complementary check on Hera OD from the Detailed Characterization Phase onward, compared against the baseline estimator of the University of Bologna radio science team.
 
----
-
-### Related Publications
-
-- **Efficient Posterior Sampling for Small-Body Orbit Determination**. *G. Fereoli, J. McMahon.* AAS/AIAA Astrodynamics Specialist Conference, Whistler, BC, 2026.
-- **Markov Chain Monte Carlo for Asteroid and Comet Gravity Science**. *G. Fereoli, J. McMahon.* *Acta Astronautica*, in preparation.
+{% include related-pubs.html %}
 
 [Code on GitHub](https://github.com/giovannifereoli/MCMC-STT-OD){: .btn .btn--primary } [All Publications](/publications/){: .btn .btn--inverse }

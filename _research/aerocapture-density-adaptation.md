@@ -3,6 +3,7 @@ name: "aerocapture-density-adaptation"
 title: "Deep Learning-Based Online Density Adaptation for Aerocapture Guidance"
 date: 2025-12-01 10:00:00 -0600
 collection: research
+mathjax: false
 tags: [aerocapture, guidance, deep learning, LSTM, atmospheric density]
 
 excerpt: "An online-adaptive LSTM density model for Mars aerocapture guidance, reducing mean apoapsis error by up to 65%."

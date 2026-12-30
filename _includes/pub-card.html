@@ -1,0 +1,9 @@
+{%- comment -%} One publication card. Usage: {% include pub-card.html pub=p hide_project=true %} {%- endcomment -%}
+{%- assign p = include.pub -%}
+<li class="pub-card" data-pub-type="{{ p.type }}">
+{% include pub-status.html pub=p %}
+<h3 class="pub-card__title">{{ p.title }}</h3>
+<p class="pub-card__authors">{{ p.authors | replace: "G. Fereoli", "<strong>G. Fereoli</strong>" }}</p>
+<p class="pub-card__venue"><em>{{ p.venue }}</em>{% if p.number %} · {{ p.number }}{% endif %}{% if p.date %} · {{ p.date }}{% endif %}</p>
+{% include pub-links.html pub=p hide_project=include.hide_project %}
+</li>

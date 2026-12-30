@@ -1,6 +1,22 @@
-# Publications shown on /publications/ and (when selected: true) on the home page.
-# type: journal | conference | workshop | thesis
-# status: published | presented | accepted | upcoming | in-prep
+# Publications. Used by /publications/, by the "Related Publications" block of research and
+# software pages (matched on `research`), and by the home page (entries with `selected: true`).
+#
+# Required: type, title, authors, venue, year
+#   type:   journal | conference | workshop | thesis
+# Optional:
+#   status:   published | submitted | presented | upcoming | in-prep
+#   date:     human-readable date, e.g. "August 2025"
+#   number:   paper number, e.g. "AAS 25-522"
+#   doi:      DOI without the https://doi.org/ prefix
+#   link:     page of the paper when there is no DOI (ResearchGate, proceedings, ...)
+#   pdf, slides, code: URLs
+#   research: path of the related research or software page, e.g. /research/ch
+#   award:    award text, shown as a badge
+#   selected: true to list it on the home page
+#
+# Keep entries newest first within each type; the pages sort by year.
+
+# ---------------------------------------------------------------- Journal articles
 - type: journal
   title: "Interior Gravity Characterization of Small Celestial Bodies Using Cylindrical Harmonics"
   authors: "G. Fereoli, J. McMahon"
@@ -9,19 +25,8 @@
   date: "March 2026"
   status: published
   doi: "10.1007/s10569-026-10281-7"
+  code: https://github.com/giovannifereoli/Interior-Gravity-Field-CH
   research: /research/ch
-  selected: true
-
-- type: journal
-  title: "Meta-Reinforcement Learning for Spacecraft Proximity Operations Guidance and Control in Cislunar Space"
-  authors: "G. Fereoli, H. Schaub, P. Di Lizia"
-  venue: "Journal of Spacecraft and Rockets"
-  year: 2024
-  date: "October 2024"
-  status: published
-  doi: "10.2514/1.A36100"
-  code: https://github.com/giovannifereoli/RL-for-Spacecraft-Proximity-Operations-GC
-  research: /research/arpod-metarl
   selected: true
 
 - type: journal
@@ -49,6 +54,19 @@
   status: in-prep
   research: /research/ch
 
+- type: journal
+  title: "Meta-Reinforcement Learning for Spacecraft Proximity Operations Guidance and Control in Cislunar Space"
+  authors: "G. Fereoli, H. Schaub, P. Di Lizia"
+  venue: "Journal of Spacecraft and Rockets"
+  year: 2024
+  date: "October 2024"
+  status: published
+  doi: "10.2514/1.A36100"
+  code: https://github.com/giovannifereoli/RL-for-Spacecraft-Proximity-Operations-GC
+  research: /research/arpod-metarl
+  selected: true
+
+# ---------------------------------------------------------------- Conference papers
 - type: conference
   title: "Small-Body Interior and Surface-Change Estimation with Cylindrical Harmonics"
   authors: "G. Fereoli, J. McMahon"
@@ -59,13 +77,36 @@
   research: /research/ch
 
 - type: conference
+  title: "Scarabaeus Orbit Determination Using Emirates Mars Mission Radiometric Data"
+  authors: "J. W. McMahon, G. Fereoli, Z. L. Ellis, M. Kuleib, B. Aldhanhani, K. Kuppa, W. Frank, J. Knittel"
+  venue: "37th AAS/AIAA Space Flight Mechanics Meeting, New Orleans, LA"
+  year: 2027
+  date: "January 2027"
+  status: upcoming
+  research: /software/scb
+
+- type: conference
   title: "Efficient Posterior Sampling for Small-Body Orbit Determination"
   authors: "G. Fereoli, J. McMahon"
   venue: "AAS/AIAA Astrodynamics Specialist Conference, Whistler, BC, Canada"
   year: 2026
   date: "August 2026"
+  number: "AAS 26-611"
+  status: presented
   code: https://github.com/giovannifereoli/MCMC-STT-OD
   research: /research/mcmc
+  selected: true
+
+- type: conference
+  title: "Scarabaeus: An Open-Source Tool for Interplanetary Spacecraft Navigation"
+  authors: "J. McMahon, G. Fereoli, T. Wolf, Z. Ellis, B. S. Aldhanhani, M. Kuleib, W. Frank, M. Pugliatti, M. H. Almashjari, J. Knittel"
+  venue: "30th International Symposium on Space Flight Dynamics (ISSFD), Toulouse, France"
+  year: 2026
+  date: "June 2026"
+  status: presented
+  link: https://www.researchgate.net/publication/404941039_Scarabaeus_An_Open-Source_Tool_for_Interplanetary_Spacecraft_Navigation
+  code: https://github.com/CCAR-ORCCA/scarabaeus
+  research: /software/scb
   selected: true
 
 - type: conference
@@ -74,14 +115,7 @@
   venue: "30th International Symposium on Space Flight Dynamics (ISSFD), Toulouse, France"
   year: 2026
   date: "June 2026"
-  research: /software/scb
-
-- type: conference
-  title: "Scarabaeus: An Open-Source Tool for Interplanetary Spacecraft Navigation"
-  authors: "J. McMahon, G. Fereoli, T. Wolf, Z. Ellis, B. S. Aldhanhani, M. Kuleib, W. Frank, M. Pugliatti, M. H. Almashjari, J. Knittel"
-  venue: "30th International Symposium on Space Flight Dynamics (ISSFD), Toulouse, France"
-  year: 2026
-  date: "June 2026"
+  status: presented
   research: /software/scb
 
 - type: conference
@@ -90,6 +124,7 @@
   venue: "AAS/AIAA Astrodynamics Specialist Conference, Boston, MA"
   year: 2025
   date: "August 2025"
+  number: "AAS 25-522"
   status: presented
   award: "John V. Breakwell Student Award"
   research: /research/ch
@@ -101,6 +136,7 @@
   venue: "AAS/AIAA Astrodynamics Specialist Conference, Boston, MA"
   year: 2025
   date: "August 2025"
+  number: "AAS 25-688"
   status: presented
   research: /software/scb
 
@@ -122,6 +158,7 @@
   status: presented
   research: /research/arpod-metarl
 
+# ---------------------------------------------------------------- Workshops
 - type: workshop
   title: "Reinforcement Learning for Proximity Operations Applications"
   authors: "G. Fereoli"
@@ -130,6 +167,7 @@
   date: "July 2023"
   status: presented
 
+# ---------------------------------------------------------------- Theses
 - type: thesis
   title: "Meta-Reinforcement Learning for Spacecraft Proximity Operations Guidance and Control in Cislunar Space"
   authors: "G. Fereoli"
@@ -139,3 +177,4 @@
   status: published
   pdf: https://hanspeterschaub.info/Papers/grads/GiovanniFereoli.pdf
   slides: https://www.researchgate.net/publication/376681432_MSc_Defense_Presentation
+  research: /research/arpod-metarl

@@ -3,6 +3,7 @@ name: "Meta-RL for spacecraft proximity operations G&C"
 title: "Meta-RL for Spacecraft Proximity Operations G&C"
 date: 2024-01-01 18:22:51 -0600
 collection: software
+mathjax: false
 excerpt: "Meta-reinforcement learning (LSTM and PPO) for spacecraft guidance and control in cislunar space."
 header:
   teaser: assets/img/arpod.jpg

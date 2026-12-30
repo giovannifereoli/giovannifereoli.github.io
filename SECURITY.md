@@ -1,21 +1,9 @@
 # Security Policy
 
-## Supported Versions
+This repository is a static personal website built with Jekyll and served by GitHub Pages.
+It has no server-side code, user accounts, or stored data.
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
-
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
-
-## Reporting a Vulnerability
-
-Use this section to tell people how to report a vulnerability.
-
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+If you find a security problem (for example, a link that points to a malicious site or an
+issue with the site's third-party scripts), please email
+[giovanni.fereoli@colorado.edu](mailto:giovanni.fereoli@colorado.edu) instead of opening a
+public issue.

@@ -6,7 +6,7 @@ collection: research
 tags: [gravity, small bodies, cylindrical harmonics, orbit determination]
 excerpt: "A practical cylindrical-harmonic gravity model for small celestial bodies, with a focus on interior estimation, local mass-change recovery, and near-surface accuracy."
 header:
-  teaser: assets/img/gravity_teaser.jpg
+  teaser: assets/img/gravity.jpg
 ---
 
 $$
@@ -16,7 +16,7 @@ e^{-j_{mn}z/(\alpha R^*)}
 \left[\mathscr{A}_{mn}\cos m\varphi+\mathscr{B}_{mn}\sin m\varphi\right]
 $$
 
-It is valid in any mass-free cylinder, whether inside, across, or beyond the Brillouin sphere. A virtual asymptotic boundary at $\rho=\alpha R^*$ keeps the basis discrete without forcing the potential to vanish on the cylinder wall.
+It is valid in any mass-free cylinder, whether inside, across, or beyond the Brillouin sphere. A virtual asymptotic boundary at $$\rho=\alpha R^*$$ keeps the basis discrete without forcing the potential to vanish on the cylinder wall.
 
 ### Key Results on (433) Eros
 
@@ -26,17 +26,10 @@ It is valid in any mass-free cylinder, whether inside, across, or beyond the Bri
 
 ### Ongoing Work
 
-- **Interior Density Inference:** Least-squares inversion for discrete mascon-like anomalies relative to a constant-density baseline.
-- **Local Mass-Change Recovery:** An analytical mapping from coefficient changes before and after an event to surface density $\Delta\sigma(\rho,\varphi)$ and total mass change $\Delta M$, for events such as TAG, plume–surface interaction, or regolith motion.
+- **Interior Density Inference (Global Scale):** Near-surface cylindrical harmonic coefficients are inverted by least squares for the masses and locations of buried anomalies relative to a constant-density baseline, demonstrated on Eros. Spherical harmonics alone, cylindrical harmonics alone, and the two combined are compared on the same data.
+- **Local Mass-Change Recovery:** An analytical mapping from coefficient changes before and after an event to surface density $$\Delta\sigma(\rho,\varphi)$$ and total mass change $$\Delta M$$, demonstrated on the OSIRIS-REx Touch-and-Go maneuver at Bennu and applicable to plume–surface interaction or regolith motion.
 - **Hera:** Implementation in MONTE to use near-surface Juventas and GRASS gravimeter data at Dimorphos.
 
----
-
-### Related Publications
-
-- **Interior Gravity Characterization of Small Celestial Bodies Using Cylindrical Harmonics**. *G. Fereoli, J. McMahon.* *Celestial Mechanics and Dynamical Astronomy*, 138, 12 (2026). [doi:10.1007/s10569-026-10281-7](https://doi.org/10.1007/s10569-026-10281-7)
-- **On Cylindrical Harmonics for Local Gravity Field Modeling**. *G. Fereoli, J. McMahon.* AAS/AIAA Astrodynamics Specialist Conference, Boston, 2025. **John V. Breakwell Student Award**
-- **Small-Body Interior and Surface-Change Estimation with Cylindrical Harmonics**. *G. Fereoli, J. McMahon.* 37th AAS/AIAA Space Flight Mechanics Meeting, New Orleans, Jan 2027 (upcoming).
-- **Small-Body Interior Density Inference and Localized Mass Variation Reconstruction via Cylindrical Harmonic Gravity Modeling**. *G. Fereoli, J. McMahon.* *Icarus*, in preparation.
+{% include related-pubs.html %}
 
 [Code on GitHub](https://github.com/giovannifereoli/Interior-Gravity-Field-CH){: .btn .btn--primary } [All Publications](/publications/){: .btn .btn--inverse }

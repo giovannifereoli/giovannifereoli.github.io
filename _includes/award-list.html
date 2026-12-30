@@ -1,0 +1,6 @@
+{%- comment -%} Honors and awards from _data/awards.yml. Usage: {% include award-list.html %} {%- endcomment -%}
+<ul class="awards">
+{%- for a in site.data.awards %}
+<li><i class="{{ a.icon }}" aria-hidden="true"></i><div><strong>{{ a.title }}</strong><span>{{ a.detail }} · {{ a.date }}</span></div></li>
+{%- endfor %}
+</ul>

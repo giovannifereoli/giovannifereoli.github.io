@@ -1,0 +1,127 @@
+---
+name: "Scarabaeus"
+title: "Scarabaeus: Open-Source Spacecraft Navigation"
+date: 2026-10-20 12:00:00 -0600
+collection: software
+mathjax: false
+excerpt: "Open-source Python and Rust library for spacecraft navigation and orbit determination, developed at the ORCCA Lab to support the Emirates Mission to the Asteroid Belt."
+header:
+  teaser: assets/img/scarabaeus.png
+---
+{%- assign repo = "https://github.com/CCAR-ORCCA/scarabaeus" -%}
+{%- assign docs = "https://ccar-orcca.github.io/scarabaeus-docs" -%}
+
+<div class="project-hero">
+  <div class="project-hero__logo"><img src="{{ '/assets/img/scarabaeus.png' | relative_url }}" alt="Scarabaeus logo"></div>
+  <div class="project-hero__body">
+    <p class="lede"><strong>Scarabaeus (SCB)</strong> is an open-source Python and Rust library for spacecraft navigation and orbit determination. It is developed by the <a href="https://www.colorado.edu/faculty/mcmahon/orcca">ORCCA Lab</a> at the Colorado Center for Astrodynamics Research, University of Colorado Boulder, to support the <a href="https://space.gov.ae/en/initiatives-and-projects/uae-mission-to-asteroid-belt-ema">Emirates Mission to the Asteroid Belt</a>. Giovanni is one of its core developers.</p>
+    <div class="project-hero__links">
+      <a class="pill pill--primary" href="{{ repo }}"><i class="fab fa-github"></i> GitHub Repository</a>
+      <a class="pill" href="{{ docs }}/"><i class="fas fa-book"></i> Documentation</a>
+      <a class="pill" href="{{ repo }}/releases"><i class="fas fa-tag"></i> Release Notes</a>
+    </div>
+  </div>
+</div>
+
+<ul class="facts">
+  <li><span>Latest release</span><strong>v2.0.0 · Oct 2026</strong></li>
+  <li><span>Languages</span><strong>Python 3.11+ · Rust</strong></li>
+  <li><span>License</span><strong>ISC</strong></li>
+  <li><span>Mission</span><strong>Emirates Mission to the Asteroid Belt</strong></li>
+</ul>
+
+<h2>What It Does</h2>
+<div class="cap-grid">
+  <div class="cap">
+    <i class="fas fa-route"></i>
+    <h3>Dynamics and Propagation</h3>
+    <p>Trajectories with variational equations and many force models: spherical harmonics (several fields per spacecraft), polyhedral gravity, n-plate and thermal radiation pressure, third bodies, and empirical accelerations.</p>
+  </div>
+  <div class="cap">
+    <i class="fas fa-broadcast-tower"></i>
+    <h3>Measurements</h3>
+    <p>Radiometric and optical measurement models with analytical partials. Tracking can be simulated from schedules or read from real DSN Doppler and sequential ranging, with station tide and loading models.</p>
+  </div>
+  <div class="cap">
+    <i class="fas fa-crosshairs"></i>
+    <h3>Orbit Determination</h3>
+    <p>Sequential and batch filters (LKF, SRIF, LSB, SRIFB) with consider analysis and process noise, and MCMC sampling of the posterior of a converged solution.</p>
+  </div>
+  <div class="cap">
+    <i class="fas fa-sliders-h"></i>
+    <h3>Parameters</h3>
+    <p>Estimation of dynamical, measurement, and consider parameters, from gravity coefficients and radiation scale factors to biases and station and body orientation corrections.</p>
+  </div>
+  <div class="cap">
+    <i class="fas fa-rocket"></i>
+    <h3>Maneuvers</h3>
+    <p>Maneuver planning with finite and impulsive burns, including smoothed impulsive burns that a single propagation and its variational equations can carry.</p>
+  </div>
+  <div class="cap">
+    <i class="fas fa-puzzle-piece"></i>
+    <h3>Extensible</h3>
+    <p>Custom force models, solve-for parameters, measurements, and whole filters can be written in your own scripts, without changing the library source.</p>
+  </div>
+</div>
+
+<h2>New in Version 2.0</h2>
+<ul>
+  <li><strong>Plug-in interfaces:</strong> <code>CustomDynamicModel</code>, <code>CustomParameter</code>, <code>CustomMeasurement</code>, and <code>CustomFilter</code>.</li>
+  <li><strong>Rust kernels</strong> for spherical harmonics, n-plate SRP, and polyhedral gravity, with partials checked by automatic differentiation.</li>
+  <li><strong>Real tracking data:</strong> DSN Doppler and sequential ranging, with a forward model about 6–7 times faster than in version 1.0.</li>
+  <li><strong>Posterior sampling</strong> of converged filters with MCMC, and corner plots with covariance ellipses.</li>
+  <li><strong>Tutorials</strong>, including a multi-pass batch OD on real OSIRIS-REx DSN data.</li>
+</ul>
+<p>See the <a href="{{ repo }}/releases">release notes</a> for the full list and for upgrading from version 1.0.</p>
+
+<h2>Getting Started</h2>
+<p>Scarabaeus needs Python 3.11.9 or newer and Rust 1.85 or newer, because <code>pip</code> compiles the Rust extension during installation.</p>
+<pre><code>git clone https://github.com/CCAR-ORCCA/scarabaeus.git
+cd scarabaeus
+pip install -e .</code></pre>
+<div class="link-row">
+  <a class="pill pill--small" href="{{ docs }}/user_guide/install.html"><i class="fas fa-download"></i> Installation Guide</a>
+  <a class="pill pill--small" href="{{ docs }}/user_guide/quickstart/quickstart.html"><i class="fas fa-play"></i> Quickstart</a>
+  <a class="pill pill--small" href="{{ docs }}/examples/examples_frontpage.html"><i class="fas fa-graduation-cap"></i> Tutorials</a>
+  <a class="pill pill--small" href="{{ docs }}/development/development_frontpage.html"><i class="fas fa-code-branch"></i> Developer Guide</a>
+</div>
+
+<h2>Giovanni's Contributions</h2>
+<p>As a Flight Dynamics Affiliate at LASP, Giovanni has made more than 1,000 commits to Scarabaeus:</p>
+<ul>
+  <li>High-fidelity dynamics and variational equations.</li>
+  <li>Radiometric and optical measurement models with analytical sensitivities.</li>
+  <li>Estimation pipelines for spacecraft states and model parameters.</li>
+  <li>Verification and validation, unit testing, and a MongoDB-based mission database.</li>
+</ul>
+<p>Several of his own tools plug into Scarabaeus: <a href="{{ '/software/gubas-rs' | relative_url }}">GUBAS-RS</a> serves binary-asteroid ephemerides and gravity as a custom force model, <a href="https://github.com/giovannifereoli/ThermoModelingHera">ThermoModelingHera</a> exports the thermal recoil of Didymos and Dimorphos, and <a href="https://github.com/giovannifereoli/cosmographia-scb">cosmographia-scb</a> shows Scarabaeus trajectories in NAIF Cosmographia.</p>
+
+<h2>Citing Scarabaeus</h2>
+{%- capture bib -%}
+@inproceedings{scarabaeus2026,
+  author    = {McMahon, J. and Fereoli, G. and Wolf, T. and Ellis, Z. and Aldhanhani, B. and Kuleib, M. and Frank, W. and Pugliatti, M. and Almashjari, M. and Knittel, J.},
+  title     = {Scarabaeus: An Open-Source Tool for Interplanetary Spacecraft Navigation},
+  booktitle = {30th International Symposium on Space Flight Dynamics (ISSFD)},
+  address   = {Toulouse, France},
+  month     = jun,
+  year      = {2026}
+}
+{%- endcapture %}
+<div class="citation-box">
+  <span class="citation-box__label">BibTeX</span>
+  <pre class="citation-box__code"><code>{{ bib | escape }}</code></pre>
+  <button class="citation-box__copy" type="button" data-copy="{{ bib | escape }}"><i class="far fa-copy"></i> Copy BibTeX</button>
+</div>
+
+{% include related-pubs.html path="/software/scb" %}
+
+<section class="cta-band">
+  <h2>Use It, Contribute, or Get in Touch</h2>
+  <p>Bug reports and pull requests are welcome on GitHub. For research collaborations, mission applications, or questions about Scarabaeus, feel free to reach out to Giovanni.</p>
+  <div class="cta-band__links">
+    <a class="pill pill--primary" href="mailto:giovanni.fereoli@colorado.edu?subject=Scarabaeus"><i class="fas fa-envelope"></i> Email Giovanni</a>
+    <a class="pill" href="https://www.linkedin.com/in/giovanni-fereoli"><i class="fab fa-linkedin"></i> Connect on LinkedIn</a>
+    <a class="pill" href="{{ repo }}/issues"><i class="fas fa-bug"></i> Open an Issue</a>
+    <a class="pill" href="{{ repo }}/blob/main/CONTRIBUTING.md"><i class="fas fa-hands-helping"></i> Contributing Guide</a>
+  </div>
+</section>

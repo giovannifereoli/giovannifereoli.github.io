@@ -5,6 +5,9 @@ permalink: /
 classes: home
 excerpt: "Orbit determination, gravity science, and optical navigation for small-body missions."
 ---
+{%- assign pubs = site.data.publications -%}
+{%- assign n_journal = pubs | where: "type", "journal" | where: "status", "published" | size -%}
+{%- assign n_conf = pubs | where: "type", "conference" | size -%}
 
 <section class="hero">
   <div class="hero__bg" style="background-image: url('{{ '/assets/img/banner.jpg' | relative_url }}');" aria-hidden="true"></div>
@@ -38,9 +41,19 @@ excerpt: "Orbit determination, gravity science, and optical navigation for small
   </div>
 </section>
 
+<a class="announce reveal" href="{{ '/cv/' | relative_url }}#experience">
+  <span class="announce__icon"><i class="fas fa-plane-departure"></i></span>
+  <span class="announce__body">
+    <span class="badge badge--soon">Upcoming · Feb–Jun 2027</span>
+    <strong>Visiting Researcher at the University of Bologna</strong>
+    <span class="announce__text">Joining the Radio Science and Planetary Exploration Laboratory to work on the Hera Radio Science Experiment at Didymos–Dimorphos.</span>
+  </span>
+  <span class="announce__arrow"><i class="fas fa-arrow-right"></i></span>
+</a>
+
 <section class="stats reveal">
-  <div class="stat"><span class="stat__num">2</span><span class="stat__label">Journal Papers</span></div>
-  <div class="stat"><span class="stat__num">7</span><span class="stat__label">Conference Papers</span></div>
+  <div class="stat"><span class="stat__num">{{ n_journal }}</span><span class="stat__label">Journal Papers</span></div>
+  <div class="stat"><span class="stat__num">{{ n_conf }}</span><span class="stat__label">Conference Papers</span></div>
   <div class="stat"><span class="stat__num">1000+</span><span class="stat__label">Commits to Scarabaeus</span></div>
   <div class="stat"><span class="stat__num"><i class="fas fa-trophy"></i></span><span class="stat__label">Breakwell Award 2025</span></div>
 </section>
@@ -94,12 +107,12 @@ excerpt: "Orbit determination, gravity science, and optical navigation for small
     <div class="mission reveal">
       <i class="fas fa-satellite"></i>
       <h4>Emirates Mission to the Asteroid Belt</h4>
-      <p>Navigation support at LASP: CDR/GSCDR reviews, training exercises for the UAE team, and development of the <a href="{{ '/software/scb' | relative_url }}">Scarabaeus</a> OD software.</p>
+      <p>Navigation support at LASP: CDR/GSCDR reviews, MONTE covariance analyses, training exercises for the UAE team, and development of the <a href="{{ '/software/scb' | relative_url }}">Scarabaeus</a> OD software, also run on real Emirates Mars Mission tracking data.</p>
     </div>
     <div class="mission reveal">
       <i class="fas fa-meteor"></i>
       <h4>ESA Hera · Didymos–Dimorphos</h4>
-      <p>Upcoming 2027 visit to the University of Bologna Radio Science Experiment team, working on gravity science, particle tracking, and optical navigation.</p>
+      <p>Hera reached the binary asteroid in November 2026. From February 2027 Giovanni joins the University of Bologna Radio Science Experiment team on gravity science, particle tracking, and optical navigation.</p>
     </div>
     <div class="mission reveal">
       <i class="fas fa-camera"></i>
@@ -109,7 +122,23 @@ excerpt: "Orbit determination, gravity science, and optical navigation for small
     <div class="mission reveal">
       <i class="fas fa-globe-americas"></i>
       <h4>NEAR · OSIRIS-REx</h4>
-      <p>Test cases on Eros and Bennu for near-surface gravity models and posterior sampling in particle tracking.</p>
+      <p>Test cases on Eros and Bennu for near-surface gravity models, density estimation at the sample site, and posterior sampling in particle tracking.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="feature reveal">
+    <div class="feature__media"><img src="{{ '/assets/img/scarabaeus.png' | relative_url }}" alt="Scarabaeus logo" loading="lazy"></div>
+    <div class="feature__body">
+      <p class="kicker">Open-Source Software</p>
+      <h2>Scarabaeus</h2>
+      <p>An open-source Python and Rust library for spacecraft navigation and orbit determination from the ORCCA Lab, built to support the Emirates Mission to the Asteroid Belt. Giovanni is one of its core developers. Version 2.0 is out, with documentation, tutorials on real DSN data, and a plug-in interface for custom force models, measurements, and filters.</p>
+      <div class="feature__links">
+        <a class="pill pill--primary" href="https://github.com/CCAR-ORCCA/scarabaeus"><i class="fab fa-github"></i> GitHub</a>
+        <a class="pill" href="https://ccar-orcca.github.io/scarabaeus-docs/"><i class="fas fa-book"></i> Documentation</a>
+        <a class="pill" href="{{ '/software/scb' | relative_url }}"><i class="fas fa-arrow-right"></i> About the Project</a>
+      </div>
     </div>
   </div>
 </section>
@@ -137,17 +166,18 @@ excerpt: "Orbit determination, gravity science, and optical navigation for small
       <p class="kicker">Selected Work</p>
       <h2>Publications</h2>
     </header>
+    {% assign selected = pubs | where: "selected", true | sort: "year" | reverse %}
     <ul class="pub-list pub-list--compact">
-      {% for p in site.data.publications %}{% if p.selected %}
+      {% for p in selected %}
       <li class="pub">
         <span class="pub__year">{{ p.year }}</span>
         <div>
-          <p class="pub__title">{% if p.doi %}<a href="https://doi.org/{{ p.doi }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</p>
+          <p class="pub__title">{% if p.doi %}<a href="https://doi.org/{{ p.doi }}">{{ p.title }}</a>{% elsif p.link %}<a href="{{ p.link }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</p>
           <p class="pub__venue">{{ p.venue }}</p>
           {% if p.award %}<span class="badge badge--award"><i class="fas fa-trophy"></i> {{ p.award }}</span>{% endif %}
         </div>
       </li>
-      {% endif %}{% endfor %}
+      {% endfor %}
     </ul>
     <a class="pill pill--small" href="{{ '/publications/' | relative_url }}">All Publications <i class="fas fa-arrow-right"></i></a>
 
@@ -155,17 +185,15 @@ excerpt: "Orbit determination, gravity science, and optical navigation for small
       <p class="kicker">Recognition</p>
       <h2>Awards</h2>
     </header>
-    <ul class="awards">
-      <li><i class="fas fa-medal"></i><div><strong>LASP Recognition Coin</strong><span>Emirates Mission to the Asteroid Belt · 2026</span></div></li>
-      <li><i class="fas fa-star"></i><div><strong>Excellent Reviewer, JGCD</strong><span>AIAA · 2026</span></div></li>
-      <li><i class="fas fa-trophy"></i><div><strong>John V. Breakwell Student Award</strong><span>AAS/AIAA Astrodynamics Specialist Conference · 2025</span></div></li>
-      <li><i class="fas fa-award"></i><div><strong>Europe–Colorado Program Scholarship</strong><span>CU Boulder College of Engineering · 2022</span></div></li>
-    </ul>
+    {% include award-list.html %}
   </div>
 </section>
 
 <section class="cta-band reveal">
   <h2>Get in Touch</h2>
   <p>Giovanni welcomes conversations and collaborations on small-body navigation, gravity science, and open-source orbit determination tools.</p>
-  <a class="pill pill--primary" href="mailto:giovanni.fereoli@colorado.edu"><i class="fas fa-envelope"></i> giovanni.fereoli@colorado.edu</a>
+  <div class="cta-band__links">
+    <a class="pill pill--primary" href="mailto:giovanni.fereoli@colorado.edu"><i class="fas fa-envelope"></i> giovanni.fereoli@colorado.edu</a>
+    <a class="pill" href="https://www.linkedin.com/in/giovanni-fereoli"><i class="fab fa-linkedin"></i> LinkedIn</a>
+  </div>
 </section>

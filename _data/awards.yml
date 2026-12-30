@@ -1,0 +1,21 @@
+# Honors and awards, newest first. Shown on the home page and the CV page.
+# Fields: title, detail, date, icon (Font Awesome classes)
+- title: "LASP Recognition Coin"
+  detail: "Emirates Mission to the Asteroid Belt"
+  date: "Aug 2026"
+  icon: "fas fa-medal"
+
+- title: "Excellent Reviewer, Journal of Guidance, Control, and Dynamics"
+  detail: "AIAA, review period Oct 2024 – Sep 2025"
+  date: "Jan 2026"
+  icon: "fas fa-star"
+
+- title: "John V. Breakwell Student Award"
+  detail: "AAS/AIAA Astrodynamics Specialist Conference, Boston"
+  date: "Aug 2025"
+  icon: "fas fa-trophy"
+
+- title: "Europe–Colorado Program Scholarship"
+  detail: "CU Boulder College of Engineering and Applied Science"
+  date: "Apr 2022"
+  icon: "fas fa-award"

@@ -1,3 +1,4 @@
+/* Site behaviour: color-mode toggle, publication filters, reveal-on-scroll, copy buttons. */
 (function () {
   var STORAGE_KEY = "color-mode";
 
@@ -32,7 +33,10 @@
     chips.forEach(function (chip) {
       chip.addEventListener("click", function () {
         var f = chip.getAttribute("data-pub-filter");
-        chips.forEach(function (c) { c.classList.toggle("is-active", c === chip); });
+        chips.forEach(function (c) {
+          c.classList.toggle("is-active", c === chip);
+          c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+        });
         items.forEach(function (it) {
           it.hidden = !(f === "all" || it.getAttribute("data-pub-type") === f);
         });
